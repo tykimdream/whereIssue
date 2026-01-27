@@ -1,0 +1,38 @@
+---
+description: WhereIssue 프론트 디자인 시스템(토큰/타이포/사용 규칙)
+globs: frontend/src/**/*.{ts,tsx,css}
+alwaysApply: false
+---
+
+# WhereIssue 디자인 시스템 규칙
+
+## 토큰 사용 (Tailwind v4 CSS-first)
+
+- 컬러 토큰은 `globals.css`의 `@theme`에 정의된 값을 우선 사용한다.
+  - 예: `text-foreground`, `bg-background`, `text-muted-foreground`
+- 직접 hex 값을 컴포넌트에 박지 말고, **토큰(변수/클래스)로 표현**한다.
+
+## 타이포/폰트
+
+- 기본 폰트는 `--font-spoqa`를 사용한다. 코드/숫자 강조는 `--font-azeret`를 사용한다.
+- 공용 타이포 유틸(`headline-*`, `body-*`, `caption-*`, `number-*`)은 `base.css`에 정의된 클래스를 사용한다.
+
+## shadcn/ui 사용
+
+- UI 컴포넌트는 `src/components/ui/*`(shadcn) 기반으로 조립한다.
+- 컴포넌트 스타일은 가능한 `bg-background`/`text-foreground`/`border-border` 등 **semantic 토큰**을 사용한다.
+
+예시:
+
+```tsx
+import { Button } from "@/components/ui/button"
+
+export default function Example() {
+  return (
+    <div className="bg-background text-foreground">
+      <Button variant="outline">버튼</Button>
+    </div>
+  )
+}
+```
+
