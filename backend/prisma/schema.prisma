@@ -1,9 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -13,10 +7,163 @@ datasource db {
   provider = "postgresql"
 }
 
-model Item {
+// ──────────────── Enums ────────────────
+
+enum StockStatus {
+  IN_STOCK
+  SOLD_OUT
+  UNKNOWN
+}
+
+enum QuantityLevel {
+  LOW
+  HIGH
+  UNKNOWN
+}
+
+enum AuthProvider {
+  KAKAO
+  GOOGLE
+  NAVER
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+// ──────────────── Models ────────────────
+
+model User {
+  id           String       @id @default(cuid())
+  email        String?      @unique
+  name         String?
+  nickname     String?
+  profileImage String?
+  provider     AuthProvider
+  providerId   String
+  role         UserRole     @default(USER)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  reports Report[]
+  badges  UserBadge[]
+  streak  UserStreak?
+
+  @@unique([provider, providerId])
+  @@index([email])
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  imageUrl    String?
+  category    String?
+  isTrending  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  storeProducts StoreProduct[]
+  reports       Report[]
+
+  @@index([isTrending, createdAt(sort: Desc)])
+}
+
+model Store {
   id        String   @id @default(cuid())
   name      String
   slug      String   @unique
+  address   String
+  latitude  Float
+  longitude Float
+  category  String?
+  phone     String?
+  imageUrl  String?
+  isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  storeProducts StoreProduct[]
+  reports       Report[]
+
+  @@index([latitude, longitude])
+}
+
+model StoreProduct {
+  id             String      @id @default(cuid())
+  storeId        String
+  productId      String
+  status         StockStatus @default(UNKNOWN)
+  lastReportedAt DateTime?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  store   Store   @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  reports Report[]
+
+  @@unique([storeId, productId])
+  @@index([productId, status])
+  @@index([storeId])
+}
+
+model Report {
+  id             String      @id @default(cuid())
+  storeProductId String
+  productId      String
+  storeId        String
+  status         StockStatus
+  quantity       QuantityLevel @default(UNKNOWN)
+  comment        String?
+  reporterIp     String?
+  userId         String?
+  createdAt      DateTime      @default(now())
+
+  storeProduct StoreProduct @relation(fields: [storeProductId], references: [id], onDelete: Cascade)
+  product      Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  store        Store        @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  user         User?        @relation(fields: [userId], references: [id])
+
+  @@index([storeProductId, createdAt(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
+}
+
+// ──────────────── Gamification ────────────────
+
+model Badge {
+  id          String      @id @default(cuid())
+  code        String      @unique
+  name        String
+  description String
+  iconUrl     String?
+  category    String      @default("GENERAL")
+  threshold   Int         @default(1)
+  createdAt   DateTime    @default(now())
+
+  userBadges UserBadge[]
+}
+
+model UserBadge {
+  id       String   @id @default(cuid())
+  userId   String
+  badgeId  String
+  earnedAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge Badge @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, badgeId])
+  @@index([userId])
+}
+
+model UserStreak {
+  id             String    @id @default(cuid())
+  userId         String    @unique
+  currentStreak  Int       @default(0)
+  longestStreak  Int       @default(0)
+  lastReportDate DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
