@@ -11,3 +11,6 @@
 # Prisma
 backend/generated/
 
+# Claude
+.claude/
+
