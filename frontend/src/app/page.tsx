@@ -23,6 +23,7 @@ export default function HomePage() {
     <div className="space-y-8">
       {/* Hero */}
       <section className="-mx-4 -mt-4 rounded-b-2xl bg-gradient-to-br from-primary/5 via-primary/10 to-blue-100/20 px-4 py-8">
+        <img src="/logo.svg" className="mb-3 h-10 w-10" alt="" />
         <h1 className="text-2xl font-bold tracking-tight">
           요즘 뜨는 상품,
           <br />

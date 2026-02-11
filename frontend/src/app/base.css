@@ -70,6 +70,15 @@ code {
   letter-spacing: -1.68px;
 }
 
+/* Interactive elements cursor */
+button,
+[role="button"],
+a,
+select,
+summary {
+  cursor: pointer;
+}
+
 @media (max-width: 720px) {
   .headline-2 {
     font-size: 44px;
