@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Map pin body -->
+  <path d="M32 4C20.954 4 12 12.954 12 24c0 14 20 36 20 36s20-22 20-36C52 12.954 43.046 4 32 4z" fill="#00316a"/>
+  <!-- White circle -->
+  <circle cx="32" cy="24" r="11" fill="#fff"/>
+  <!-- Star (trending) -->
+  <path d="M32 15l2.47 5.01L40 20.9l-4 3.9.94 5.5L32 27.8l-4.94 2.5.94-5.5-4-3.9 5.53-.89L32 15z" fill="#135aae"/>
+</svg>
