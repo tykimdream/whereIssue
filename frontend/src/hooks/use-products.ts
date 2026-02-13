@@ -23,6 +23,8 @@ interface StoreProduct {
     slug: string;
     address: string;
     category: string | null;
+    latitude: number;
+    longitude: number;
   };
 }
 

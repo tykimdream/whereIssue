@@ -3,6 +3,7 @@
 import { use, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, MapPin, Store } from 'lucide-react';
+import { NaverMapLink } from '@/components/naver-map-link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -104,6 +105,11 @@ export default function ProductDetailPage({
                     <div className="flex items-center gap-1 text-sm text-muted-foreground">
                       <MapPin className="h-3 w-3" />
                       <span className="truncate">{sp.store.address}</span>
+                      <NaverMapLink
+                        storeName={sp.store.name}
+                        address={sp.store.address}
+                        variant="icon"
+                      />
                     </div>
                     {sp.lastReportedAt && (
                       <span className="text-xs text-muted-foreground">

@@ -7,6 +7,7 @@ import {
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { MapPin, Package } from 'lucide-react';
+import { NaverMapLink } from '@/components/naver-map-link';
 
 interface StoreCardProps {
   name: string;
@@ -14,6 +15,8 @@ interface StoreCardProps {
   address: string;
   category: string | null;
   productCount?: number;
+  latitude?: number;
+  longitude?: number;
 }
 
 export function StoreCard({
@@ -22,6 +25,8 @@ export function StoreCard({
   address,
   category,
   productCount,
+  latitude,
+  longitude,
 }: StoreCardProps) {
   return (
     <Link href={`/stores/${slug}`}>
@@ -40,6 +45,9 @@ export function StoreCard({
           <div className="flex items-center gap-1 text-sm text-muted-foreground">
             <MapPin className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{address}</span>
+            {latitude && longitude && (
+              <NaverMapLink storeName={name} address={address} variant="icon" />
+            )}
           </div>
           {productCount !== undefined && (
             <div className="flex items-center gap-1 text-sm text-muted-foreground">

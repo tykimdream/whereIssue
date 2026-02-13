@@ -50,6 +50,8 @@ export default function StoresPage() {
                 address={store.address}
                 category={store.category}
                 productCount={store._count?.storeProducts}
+                latitude={store.latitude}
+                longitude={store.longitude}
               />
             ))}
           </div>

@@ -3,6 +3,8 @@
 import { use } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, MapPin, Phone, Package } from 'lucide-react';
+import { StoreMap } from '@/components/store-map';
+import { NaverMapLink } from '@/components/naver-map-link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -71,6 +73,20 @@ export default function StoreDetailPage({
             </div>
           )}
         </div>
+
+        {store.latitude && store.longitude && (
+          <div className="mt-4 space-y-2">
+            <StoreMap
+              latitude={store.latitude}
+              longitude={store.longitude}
+              storeName={store.name}
+            />
+            <NaverMapLink
+              storeName={store.name}
+              address={store.address}
+            />
+          </div>
+        )}
       </div>
 
       <Separator />
