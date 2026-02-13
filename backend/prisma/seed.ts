@@ -97,133 +97,132 @@ const products = [
 
 const stores = [
   {
-    name: '카페 달콤',
-    slug: 'cafe-dalkom',
-    address: '서울 마포구 연남로 45',
-    latitude: 37.5665,
-    longitude: 126.9235,
+    name: '런던 베이글 뮤지엄 안국점',
+    slug: 'london-bagel-museum-anguk',
+    address: '서울 종로구 북촌로4길 20',
+    latitude: 37.5797,
+    longitude: 126.9855,
+    category: '베이커리',
+  },
+  {
+    name: '어니언 성수',
+    slug: 'onion-seongsu',
+    address: '서울 성동구 아차산로9길 8',
+    latitude: 37.5446,
+    longitude: 127.0557,
     category: '카페',
-    phone: '02-1234-5678',
+    phone: '070-4353-3238',
   },
   {
-    name: '베이크하우스',
-    slug: 'bakehouse',
-    address: '서울 강남구 역삼로 123',
-    latitude: 37.4979,
-    longitude: 127.0276,
-    category: '베이커리',
-    phone: '02-2345-6789',
-  },
-  {
-    name: '디저트랩',
-    slug: 'dessert-lab',
-    address: '서울 성동구 성수이로 77',
-    latitude: 37.5447,
-    longitude: 127.0558,
+    name: '노티드 청담',
+    slug: 'knotted-cheongdam',
+    address: '서울 강남구 도산대로53길 15',
+    latitude: 37.5234,
+    longitude: 127.0418,
     category: '디저트',
-    phone: '02-3456-7890',
+    phone: '0507-8860-9377',
   },
   {
-    name: '빵굼터',
-    slug: 'bbangoomteo',
-    address: '서울 용산구 이태원로 200',
-    latitude: 37.5340,
-    longitude: 126.9948,
+    name: '밀도',
+    slug: 'mildo',
+    address: '서울 성동구 왕십리로 96',
+    latitude: 37.5480,
+    longitude: 127.0414,
     category: '베이커리',
-    phone: '02-4567-8901',
+    phone: '02-497-5050',
   },
   {
-    name: '카페 소소',
-    slug: 'cafe-soso',
-    address: '서울 서대문구 연세로 50',
-    latitude: 37.5563,
-    longitude: 126.9368,
-    category: '카페',
-  },
-  {
-    name: '달달베이커리',
-    slug: 'daldal-bakery',
-    address: '서울 송파구 올림픽로 300',
-    latitude: 37.5152,
-    longitude: 127.1030,
+    name: '아우어베이커리 도산본점',
+    slug: 'our-bakery-dosan',
+    address: '서울 강남구 도산대로45길 10-11',
+    latitude: 37.5213,
+    longitude: 127.0370,
     category: '베이커리',
-    phone: '02-5678-9012',
+    phone: '02-545-5556',
   },
   {
-    name: '과자상점',
-    slug: 'snack-shop',
-    address: '서울 종로구 삼일대로 100',
-    latitude: 37.5700,
-    longitude: 126.9920,
-    category: '분식',
-  },
-  {
-    name: '마카롱하우스',
-    slug: 'macaron-house',
-    address: '서울 강서구 공항대로 500',
-    latitude: 37.5590,
-    longitude: 126.8350,
-    category: '디저트',
-    phone: '02-6789-0123',
-  },
-  {
-    name: '오늘의빵',
-    slug: 'todays-bread',
-    address: '서울 관악구 관악로 150',
-    latitude: 37.4784,
-    longitude: 126.9516,
+    name: '태극당',
+    slug: 'taegeukdang',
+    address: '서울 중구 동호로24길 7',
+    latitude: 37.5586,
+    longitude: 127.0058,
     category: '베이커리',
+    phone: '02-2279-3152',
   },
   {
-    name: '카페 안녕',
-    slug: 'cafe-annyeong',
-    address: '서울 동대문구 왕산로 80',
-    latitude: 37.5744,
-    longitude: 127.0396,
-    category: '카페',
-    phone: '02-7890-1234',
-  },
-  {
-    name: '수제간식 공방',
-    slug: 'handmade-snack',
-    address: '서울 영등포구 여의대로 108',
-    latitude: 37.5219,
-    longitude: 126.9245,
-    category: '디저트',
-  },
-  {
-    name: '버터플라이',
-    slug: 'butterfly-bakery',
-    address: '서울 노원구 동일로 1000',
-    latitude: 37.6544,
-    longitude: 127.0565,
-    category: '베이커리',
-    phone: '02-8901-2345',
-  },
-  {
-    name: '달빛카페',
-    slug: 'moonlight-cafe',
-    address: '서울 은평구 은평로 200',
-    latitude: 37.6026,
-    longitude: 126.9293,
+    name: '카페 레이어드 안국',
+    slug: 'cafe-layered-anguk',
+    address: '서울 종로구 북촌로2길 2-3',
+    latitude: 37.5787,
+    longitude: 126.9843,
     category: '카페',
   },
   {
-    name: '행복한빵집',
-    slug: 'happy-bakery',
-    address: '서울 구로구 디지털로 288',
-    latitude: 37.4847,
-    longitude: 126.8961,
-    category: '베이커리',
-    phone: '02-9012-3456',
+    name: '블루보틀 삼청',
+    slug: 'bluebottle-samcheong',
+    address: '서울 종로구 북촌로5길 76',
+    latitude: 37.5825,
+    longitude: 126.9828,
+    category: '카페',
   },
   {
-    name: '테이스트랩',
-    slug: 'taste-lab',
-    address: '서울 광진구 능동로 120',
-    latitude: 37.5481,
-    longitude: 127.0769,
+    name: '버터풀앤크리멀러스 압구정',
+    slug: 'butterful-apgujeong',
+    address: '서울 강남구 언주로172길 59',
+    latitude: 37.5263,
+    longitude: 127.0385,
+    category: '베이커리',
+    phone: '02-518-2223',
+  },
+  {
+    name: '망원동티라미수',
+    slug: 'mangwon-tiramisu',
+    address: '서울 마포구 포은로 87',
+    latitude: 37.5567,
+    longitude: 126.9098,
     category: '디저트',
+  },
+  {
+    name: '카멜커피 성수',
+    slug: 'camel-coffee-seongsu',
+    address: '서울 성동구 성덕정19길 6',
+    latitude: 37.5441,
+    longitude: 127.0564,
+    category: '카페',
+  },
+  {
+    name: '카멜커피 연남',
+    slug: 'camel-coffee-yeonnam',
+    address: '서울 마포구 동교로51길 111-6',
+    latitude: 37.5631,
+    longitude: 126.9248,
+    category: '카페',
+  },
+  {
+    name: '나이스웨더 가로수길',
+    slug: 'niceweather-garosu',
+    address: '서울 강남구 강남대로162길 35',
+    latitude: 37.5185,
+    longitude: 127.0234,
+    category: '카페',
+    phone: '02-547-0073',
+  },
+  {
+    name: '어니언 안국',
+    slug: 'onion-anguk',
+    address: '서울 종로구 계동길 5',
+    latitude: 37.5793,
+    longitude: 126.9863,
+    category: '카페',
+    phone: '070-7543-2123',
+  },
+  {
+    name: '카페 레이어드 연남',
+    slug: 'cafe-layered-yeonnam',
+    address: '서울 마포구 성미산로 161-4',
+    latitude: 37.5632,
+    longitude: 126.9220,
+    category: '카페',
   },
 ];
 
@@ -258,18 +257,32 @@ async function main() {
   console.log(`Created ${createdStores.length} stores`);
 
   // Create store-product relations and sample reports
-  const statuses = ['IN_STOCK', 'SOLD_OUT', 'UNKNOWN'] as const;
+  const statuses = ['IN_STOCK', 'SOLD_OUT'] as const;
+  const quantities = ['HIGH', 'LOW', 'UNKNOWN'] as const;
+  const comments = [
+    '오픈 직후 방문, 아직 많이 남아있어요!',
+    '점심 지나니 거의 다 팔렸어요',
+    '오늘 오전에 입고됐대요',
+    '내일 재입고 예정이래요',
+    '웨이팅 20분 정도 걸렸어요',
+    '3시쯤 갔는데 마지막 몇 개 남았어요',
+    '완전 품절… 다음에 다시 가야겠어요',
+    '주말이라 사람 엄청 많았어요',
+    '평일 오전이 제일 여유로워요',
+    '인스타에서 보고 갔는데 진짜 맛있어요',
+  ];
   let spCount = 0;
   let reportCount = 0;
 
   for (const store of createdStores) {
-    // Each store carries 2-5 random products
-    const numProducts = 2 + Math.floor(Math.random() * 4);
+    // Each store carries 3-6 random products
+    const numProducts = 3 + Math.floor(Math.random() * 4);
     const shuffled = [...createdProducts].sort(() => Math.random() - 0.5);
     const storeProducts = shuffled.slice(0, numProducts);
 
     for (const product of storeProducts) {
-      const status = statuses[Math.floor(Math.random() * 2)]; // IN_STOCK or SOLD_OUT
+      const status = statuses[Math.floor(Math.random() * 2)];
+      const quantity = status === 'IN_STOCK' ? quantities[Math.floor(Math.random() * 3)] : 'UNKNOWN';
       const sp = await prisma.storeProduct.create({
         data: {
           storeId: store.id,
@@ -282,23 +295,24 @@ async function main() {
       });
       spCount++;
 
-      // Create 1-3 reports for this store-product
-      const numReports = 1 + Math.floor(Math.random() * 3);
+      // Create 1-4 reports for this store-product
+      const numReports = 1 + Math.floor(Math.random() * 4);
       for (let i = 0; i < numReports; i++) {
+        const rStatus = statuses[Math.floor(Math.random() * 2)];
+        const rQuantity = rStatus === 'IN_STOCK' ? quantities[Math.floor(Math.random() * 3)] : 'UNKNOWN';
         await prisma.report.create({
           data: {
             storeProductId: sp.id,
             productId: product.id,
             storeId: store.id,
-            status: statuses[Math.floor(Math.random() * 2)],
+            status: rStatus,
+            quantity: rQuantity,
             comment:
-              Math.random() > 0.5
-                ? ['아직 많이 남았어요', '거의 다 팔렸어요', '오늘 입고됐어요', '재입고 예정이래요'][
-                    Math.floor(Math.random() * 4)
-                  ]
+              Math.random() > 0.4
+                ? comments[Math.floor(Math.random() * comments.length)]
                 : null,
             createdAt: new Date(
-              Date.now() - Math.floor(Math.random() * 86400000 * 7),
+              Date.now() - Math.floor(Math.random() * 86400000 * 14),
             ),
           },
         });
